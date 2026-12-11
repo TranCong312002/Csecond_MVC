@@ -1,0 +1,184 @@
+﻿
+@model WearAndShare.Models.Product
+
+@{
+    ViewBag.Title = "Chi tiết yêu cầu ký gửi";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutDashBoard.cshtml";
+}
+
+<div class="container-fluid">
+    <h2>CHI TIẾT YÊU CẦU KÝ GỬI</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card p-4 mt-3">
+        <div class="row">
+            <div class="col-md-4">
+                @if (!string.IsNullOrEmpty(Model.image))
+                {
+                    <img src="@Url.Content(Model.image)"
+                         class="img-fluid"
+                         style="max-height:350px;object-fit:contain;" />
+                }
+            </div>
+
+            <div class="col-md-8">
+                <h3>@Model.productName</h3>
+
+                <p><b>Mã sản phẩm:</b> @Model.productId</p>
+                <p><b>Thương hiệu:</b> @Model.brand</p>
+                <p><b>Giá mong muốn:</b> @String.Format("{0:N0} VNĐ", Model.price)</p>
+                <p><b>Số lượng:</b> @Model.quanlity</p>
+                <p><b>Mô tả:</b> @Model.description</p>
+
+                <hr />
+
+                <h4>Thông tin người ký gửi</h4>
+
+                <p><b>Họ tên:</b> @Model.TenNguoiGui</p>
+                <p><b>Số điện thoại:</b> @Model.SoDTNguoiGui</p>
+                <p><b>Tài khoản:</b> @Model.userName</p>
+
+                <p>
+                    <b>Chiết khấu:</b>
+                    @if (Model.PhuongThucChietKhau == 0)
+                    {
+                        @String.Format("{0:N2}%", Model.GiaTriChietKhau)
+                    }
+                    else
+                    {
+                        @String.Format("{0:N0} VNĐ", Model.GiaTriChietKhau)
+                    }
+                </p>
+
+                <p>
+                    <b>Trạng thái:</b>
+                    @if (Model.TrangThaiKyGui == 0)
+                    {
+                        <span class="text-warning">Chờ duyệt</span>
+                    }
+                    else if (Model.TrangThaiKyGui == 1)
+                    {
+                        <span class="text-success">Đã duyệt</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Đã từ chối</span>
+                    }
+                </p>
+
+                @if (Model.TrangThaiKyGui == 2)
+                {
+                    <p>
+                        <b>Lý do từ chối:</b>
+                        @Model.LyDoTuChoi
+                    </p>
+                }
+
+                @if (Model.TrangThaiKyGui == 0)
+                {
+                    <hr />
+
+                    <div class="d-flex flex-wrap gap-2">
+                        @using (Html.BeginForm("Approve",
+                            "DuyetHangKyGui",
+                            new { area = "Admin", id = Model.productId },
+                            FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-success"
+                                    onclick="return confirm('Bạn chắc chắn muốn duyệt sản phẩm này?')">
+                                Duyệt sản phẩm
+                            </button>
+                        }
+                    </div>
+
+                    <hr />
+
+
+
+                    <form action="@Url.Action("Reject", "DuyetHangKyGui", new { area = "Admin" })"
+                          method="post"
+                          onsubmit="return validateRejectForm();">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.productId" />
+
+                        <!-- Ô này nhận văn bản thuần để gửi lên Controller -->
+                        <input type="hidden"
+                               name="lyDoTuChoi"
+                               id="lyDoTuChoiSubmit" />
+
+                        <div class="form-group mb-3">
+                            <label>Lý do từ chối</label>
+
+                            <!-- Không đặt name để TinyMCE không gửi HTML -->
+                            <textarea id="lyDoTuChoi"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Nhập lý do từ chối..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger">
+                            Từ chối sản phẩm
+                        </button>
+                    </form>
+
+                    <script>
+                            function validateRejectForm() {
+                                var editor = null;
+
+                                if (typeof tinymce !== "undefined") {
+                                    editor = tinymce.get("lyDoTuChoi");
+                                }
+
+                                var content = "";
+
+                                if (editor) {
+                                    content = editor.getBody().innerText ||
+                                              editor.getBody().textContent || "";
+                                } else {
+                                    content = document.getElementById("lyDoTuChoi").value;
+                                }
+
+                                content = content.trim();
+
+                                if (content === "") {
+                                    alert("Vui lòng nhập lý do từ chối!");
+
+                                    if (editor) {
+                                        editor.focus();
+                                    } else {
+                                        document.getElementById("lyDoTuChoi").focus();
+                                    }
+
+                                    return false;
+                                }
+
+                                // Chỉ gửi văn bản thuần qua input hidden
+                                document.getElementById("lyDoTuChoiSubmit").value = content;
+
+                                return confirm("Bạn chắc chắn muốn từ chối yêu cầu này?");
+                            }
+                    </script>
+                }
+
+            </div>
+        </div>
+    </div>
+
+    <a href="@Url.Action("Index", "DuyetHangKyGui", new { area = "Admin" })"
+       class="btn btn-secondary mt-3">
+        Quay lại
+    </a>
+</div>

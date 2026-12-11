@@ -1,0 +1,46 @@
+﻿@using WearAndShare.Models
+@model List<Article>
+
+<div class="row">
+    @if (Model != null && Model.Count > 0)
+    {
+        foreach (var i in Model)
+        {
+            <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="blog-card-modern">
+                    <div class="blog-card-modern__pic set-bg" data-setbg="@Url.Content(""+@i.image)">
+                        <span class="blog-card-modern__badge">Thời trang</span>
+                        <div class="blog-card-modern__date">
+                            <i class="fa fa-calendar"></i>
+                            @(i.publicDate.HasValue ? i.publicDate.Value.ToString("dd/MM/yyyy") : "Mới đăng")
+                        </div>
+                    </div>
+                    <div class="blog-card-modern__body">
+                        <h5 class="blog-card-modern__title">
+                            <a href="@Url.Action("ArticleDetail","Article",new { id = i.articleId})">
+                                @i.title
+                            </a>
+                        </h5>
+                        <p class="blog-card-modern__desc">
+                            @i.shortDescription
+                        </p>
+                        <div class="blog-card-modern__footer">
+                            <span class="blog-card-modern__author">
+                                <i class="fa fa-user-circle-o mr-1"></i> C second
+                            </span>
+                            <a href="@Url.Action("ArticleDetail","Article",new { id = i.articleId})" class="blog-card-modern__btn">
+                                Đọc tiếp <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12 text-center py-4">
+            <p class="text-muted">Đang cập nhật các bài viết mới...</p>
+        </div>
+    }
+</div>

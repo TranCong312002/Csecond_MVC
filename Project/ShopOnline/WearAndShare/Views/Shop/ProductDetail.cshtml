@@ -1,0 +1,408 @@
+﻿@{
+    ViewBag.Title = Model.productName + " - C second";
+    Layout = "~/Views/Shared/_LayoutPublicPage.cshtml";
+}
+@model WearAndShare.Models.Product
+
+<script>
+    var obj = document.querySelector(".navlist li:nth-child(1)");
+    if (obj) obj.classList.remove("active");
+</script>
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-option" style="background: #f8fafc; padding: 25px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <div class="breadcrumb__links">
+                        <a href="~/Home/Index"><i class="fa fa-home"></i> Trang chủ</a>
+                        <a href="~/Shop/ProductList">Cửa hàng</a>
+                        <span>@Model.productName</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Shop Details Section Begin -->
+<section class="shop-details py-5">
+    <div class="product__details__pic mb-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-3 col-md-3">
+                    <ul class="nav nav-tabs flex-column" role="tablist">
+                        <li class="nav-item mb-3">
+                            <a class="nav-link active p-0 border-0" data-toggle="tab" href="#tabs-1" role="tab">
+                                <div class="product__thumb__pic set-bg" data-setbg="@Url.Content(""+Model.image)" style="border-radius: 8px; border: 2px solid #e2e8f0; height: 110px;">
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item mb-3">
+                            <a class="nav-link p-0 border-0" data-toggle="tab" href="#tabs-2" role="tab">
+                                <div class="product__thumb__pic set-bg" data-setbg="@Url.Content(""+Model.image)" style="border-radius: 8px; border: 2px solid #e2e8f0; height: 110px; filter: brightness(0.97);">
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item mb-3">
+                            <a class="nav-link p-0 border-0" data-toggle="tab" href="#tabs-3" role="tab">
+                                <div class="product__thumb__pic set-bg" data-setbg="@Url.Content(""+Model.image)" style="border-radius: 8px; border: 2px solid #e2e8f0; height: 110px; filter: contrast(1.05);">
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 col-md-8">
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tabs-1" role="tabpanel">
+                            <div class="product__details__pic__item text-center" style="background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); padding: 15px; border: 1px solid #f1f5f9;">
+                                <img src="@Url.Content(""+Model.image)" alt="@Model.productName" style="max-height: 480px; object-fit: contain; width: 100%; border-radius: 8px;">
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tabs-2" role="tabpanel">
+                            <div class="product__details__pic__item text-center" style="background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); padding: 15px; border: 1px solid #f1f5f9;">
+                                <img src="@Url.Content(""+Model.image)" alt="@Model.productName" style="max-height: 480px; object-fit: contain; width: 100%; border-radius: 8px;">
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tabs-3" role="tabpanel">
+                            <div class="product__details__pic__item text-center" style="background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); padding: 15px; border: 1px solid #f1f5f9;">
+                                <img src="@Url.Content(""+Model.image)" alt="@Model.productName" style="max-height: 480px; object-fit: contain; width: 100%; border-radius: 8px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product__details__content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="product__details__text" style="background: #ffffff; border-radius: 16px; padding: 35px; box-shadow: 0 6px 25px rgba(0,0,0,0.04); border: 1px solid #f1f5f9;">
+                        
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="badge badge-light text-uppercase font-weight-bold px-3 py-2" style="background: #f1f5f9; color: #475569; letter-spacing: 0.5px;">
+                                @(Model.ProductCategory != null ? Model.ProductCategory.categoryName : "Thời trang")
+                            </span>
+                            <span class="text-success font-weight-bold" style="font-size: 13px;">
+                                <i class="fa fa-check-circle"></i> Đã kiểm định chất lượng 100%
+                            </span>
+                        </div>
+
+                        <h3 class="font-weight-bold text-dark mb-2" style="font-size: 26px; line-height: 1.35;">@Model.productName</h3>
+                        
+                        <div class="rating d-flex align-items-center mb-3">
+                            <div class="mr-2" style="color: #ffb703; font-size: 15px;">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <span class="text-muted" style="font-size: 14px;">(5 đánh giá của khách hàng)</span>
+                            <span class="mx-2 text-muted">•</span>
+                            <span class="text-muted" style="font-size: 14px;">Mã SKU: <strong>#WS-@Model.productId</strong></span>
+                        </div>
+
+                        <!-- PRICE DISPLAY (Fixes double price bug) -->
+                        <div class="product__details__price-wrapper mb-3" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                            @if (Model.discount != null && Model.discount > 0)
+                            {
+                                <span class="sale-price" style="font-size: 30px; font-weight: 800; color: #e53637; margin-bottom: 0;">
+                                    @String.Format("{0:#,###} vnđ", (decimal)ViewBag.NewPrice)
+                                </span>
+                                <span class="original-price" style="font-size: 18px; color: #8c8c8c; text-decoration: line-through; font-weight: 400;">
+                                    @String.Format("{0:#,###} vnđ", Model.price)
+                                </span>
+                                <span class="discount-tag" style="background: #ffebeb; color: #e53637; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 20px; border: 1px solid #ffd4d4;">
+                                    <i class="fa fa-bolt mr-1"></i> Tiết kiệm @Model.discount%
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="sale-price" style="font-size: 30px; font-weight: 800; color: #111111; margin-bottom: 0;">
+                                    @String.Format("{0:#,###} vnđ", Model.price)
+                                </span>
+                            }
+                        </div>
+
+                        <div class="text-secondary"
+                             style="font-size: 15px; line-height: 1.7; margin-bottom: 25px;">
+                            @Html.Raw(Model.description)
+                        </div>
+
+                        <!-- INTERACTIVE SIZE SELECTOR -->
+                      @*  <div class="product__details__option__size mb-4">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span style="font-size: 14px; color: #333;">Kích thước: <strong id="selected-size-text" class="text-dark font-weight-bold" style="font-size: 16px;">L</strong></span>
+                                <a href="javascript:void(0)" class="size-guide-link" data-toggle="modal" data-target="#sizeModal" style="font-size: 13px; color: #0066cc; text-decoration: underline;">
+                                    <i class="fa fa-info-circle mr-1"></i> Hướng dẫn chọn size
+                                </a>
+                            </div>
+                            <div class="size-selector-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <div class="size-pill-btn" data-size="S" style="display: inline-flex; align-items: center; justify-content: center; min-width: 50px; height: 42px; padding: 0 16px; border: 1.5px solid #dcdfe4; border-radius: 8px; font-weight: 700; font-size: 14px; color: #1e293b; background: #ffffff; cursor: pointer; user-select: none;">
+                                    S
+                                </div>
+                                <div class="size-pill-btn" data-size="M" style="display: inline-flex; align-items: center; justify-content: center; min-width: 50px; height: 42px; padding: 0 16px; border: 1.5px solid #dcdfe4; border-radius: 8px; font-weight: 700; font-size: 14px; color: #1e293b; background: #ffffff; cursor: pointer; user-select: none;">
+                                    M
+                                </div>
+                                <div class="size-pill-btn active" data-size="L" style="display: inline-flex; align-items: center; justify-content: center; min-width: 50px; height: 42px; padding: 0 16px; border: 1.5px solid #111111; border-radius: 8px; font-weight: 700; font-size: 14px; color: #ffffff; background: #111111; cursor: pointer; user-select: none; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
+                                    L
+                                </div>
+                                <div class="size-pill-btn" data-size="XL" style="display: inline-flex; align-items: center; justify-content: center; min-width: 50px; height: 42px; padding: 0 16px; border: 1.5px solid #dcdfe4; border-radius: 8px; font-weight: 700; font-size: 14px; color: #1e293b; background: #ffffff; cursor: pointer; user-select: none;">
+                                    XL
+                                </div>
+                                <div class="size-pill-btn" data-size="XXL" style="display: inline-flex; align-items: center; justify-content: center; min-width: 50px; height: 42px; padding: 0 16px; border: 1.5px solid #dcdfe4; border-radius: 8px; font-weight: 700; font-size: 14px; color: #1e293b; background: #ffffff; cursor: pointer; user-select: none;">
+                                    XXL
+                                </div>
+                            </div>
+                        </div>*@
+
+                        <!-- INTERACTIVE COLOR SELECTOR WITH GUARANTEED COLORS -->
+@*                        <div class="product__details__option__color mb-4">
+                            <div class="mb-2">
+                                <span style="font-size: 14px; color: #333;">Màu sắc: <strong id="selected-color-text" class="text-dark font-weight-bold" style="font-size: 16px;">Đen</strong></span>
+                            </div>
+                            <div class="color-selector-group" style="display: flex; gap: 14px; align-items: center; padding: 4px 0;">
+                                <div class="color-circle-btn active" data-color="Đen" title="Đen" style="width: 36px; height: 36px; border-radius: 50%; background-color: #111111 !important; cursor: pointer; border: 3px solid #ffffff; box-shadow: 0 0 0 2.5px #111111; transition: all 0.2s ease;"></div>
+                                <div class="color-circle-btn" data-color="Xanh Navy" title="Xanh Navy" style="width: 36px; height: 36px; border-radius: 50%; background-color: #1d3557 !important; cursor: pointer; border: 3px solid #ffffff; box-shadow: 0 0 0 1.5px #cbd5e1; transition: all 0.2s ease;"></div>
+                                <div class="color-circle-btn" data-color="Vàng Mù Tạt" title="Vàng Mù Tạt" style="width: 36px; height: 36px; border-radius: 50%; background-color: #e9a820 !important; cursor: pointer; border: 3px solid #ffffff; box-shadow: 0 0 0 1.5px #cbd5e1; transition: all 0.2s ease;"></div>
+                                <div class="color-circle-btn" data-color="Đỏ Rượu" title="Đỏ Rượu" style="width: 36px; height: 36px; border-radius: 50%; background-color: #d90429 !important; cursor: pointer; border: 3px solid #ffffff; box-shadow: 0 0 0 1.5px #cbd5e1; transition: all 0.2s ease;"></div>
+                                <div class="color-circle-btn" data-color="Trắng" title="Trắng" style="width: 36px; height: 36px; border-radius: 50%; background-color: #f8f9fa !important; cursor: pointer; border: 3px solid #ffffff; box-shadow: 0 0 0 1.5px #cbd5e1; transition: all 0.2s ease;"></div>
+                            </div>
+                        </div>*@
+
+                        <!-- QUANTITY & ACTIONS -->
+                        <div class="product__details__cart__option" style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap;">
+@*                            <div class="quantity">
+                                <div class="pro-qty" style="border: 1.5px solid #e2e8f0; border-radius: 8px;">
+                                    <input type="text" value="1" id="product-qty-input">
+                                </div>
+                            </div>*@
+                            <a href="@Url.Action("AddToCart","Cart", new { id = Model.productId, @strURL = Request.Url.ToString() })" class="primary-btn" id="btn-add-to-cart" style="padding: 14px 32px; border-radius: 8px; font-weight: 700; text-transform: uppercase; background: #111111; color: #ffffff; border: 2px solid #111111; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <i class="fa fa-shopping-bag mr-2"></i> Thêm vào giỏ hàng
+                            </a>
+                        </div>
+
+                        <div class="product__details__btns__option d-flex align-items-center mb-4" style="gap: 20px;">
+                            <a href="javascript:void(0)" class="text-secondary" style="font-size: 14px; font-weight: 600;">
+                                <i class="fa fa-heart-o mr-1 text-danger"></i> Thêm vào danh sách yêu thích
+                            </a>
+                            <a href="javascript:void(0)" class="text-secondary" style="font-size: 14px; font-weight: 600;">
+                                <i class="fa fa-exchange mr-1"></i> So sánh sản phẩm
+                            </a>
+                        </div>
+
+                        <!-- TRUST BADGES CARD -->
+                        <div class="product__trust-card" style="background: #f8fafc; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0;">
+                            <div class="trust-title" style="font-size: 13px; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+                                <i class="fa fa-shield" style="color: #10b981; font-size: 16px;"></i> Cam kết chất lượng & Thanh toán an toàn
+                            </div>
+                            <ul class="trust-benefits-list" style="list-style: none; padding: 0; margin: 0 0 15px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                                <li style="font-size: 13px; color: #475569; display: flex; align-items: center; gap: 8px;"><i class="fa fa-truck text-danger"></i> Giao hàng toàn quốc trong 24-48h</li>
+                                <li style="font-size: 13px; color: #475569; display: flex; align-items: center; gap: 8px;"><i class="fa fa-refresh text-danger"></i> Đổi trả linh hoạt trong vòng 30 ngày</li>
+                                <li style="font-size: 13px; color: #475569; display: flex; align-items: center; gap: 8px;"><i class="fa fa-check-square-o text-danger"></i> Đã giặt hấp, khử khuẩn 100%</li>
+                                <li style="font-size: 13px; color: #475569; display: flex; align-items: center; gap: 8px;"><i class="fa fa-lock text-danger"></i> Bảo mật thông tin thanh toán tuyệt đối</li>
+                            </ul>
+                            <div class="trust-payment-icons" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 12px; border-top: 1px dashed #cbd5e1;">
+                                <span class="text-muted mr-2" style="font-size: 12px; font-weight: 600;">Cổng thanh toán:</span>
+                                <img src="~/Content/img/shop-details/details-payment.png" alt="Payment Methods" style="max-height: 24px;">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABS SECTION -->
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-10">
+                    <div class="product__details__tab" style="padding-top: 20px;">
+                        <ul class="nav nav-tabs justify-content-center" role="tablist" style="border-bottom: 2px solid #e2e8f0;">
+                            <li class="nav-item">
+                                <a class="nav-link active font-weight-bold" data-toggle="tab" href="#tabs-5" role="tab" style="font-size: 16px; padding: 12px 24px;">
+                                    <i class="fa fa-file-text-o mr-2"></i> Mô tả chi tiết
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link font-weight-bold" data-toggle="tab" href="#tabs-6" role="tab" style="font-size: 16px; padding: 12px 24px;">
+                                    <i class="fa fa-star mr-2"></i> Đánh giá của khách hàng (5)
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link font-weight-bold" data-toggle="tab" href="#tabs-7" role="tab" style="font-size: 16px; padding: 12px 24px;">
+                                    <i class="fa fa-refresh mr-2"></i> Chính sách đổi trả & ký gửi
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content" style="background: #ffffff; border-radius: 0 0 12px 12px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #f1f5f9; border-top: none;">
+                            
+                            <!-- TAB 1: MÔ TẢ -->
+                            <div class="tab-pane active" id="tabs-5" role="tabpanel">
+                                <div class="product__details__tab__content">
+                                    <h5 class="font-weight-bold mb-3">Thông tin chi tiết sản phẩm</h5>
+                                    <p class="text-secondary" style="line-height: 1.8;">
+                                        @Html.Raw(Model.description)
+                                    </p>
+                                    <div class="row mt-4">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="p-3 rounded" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                                <h6 class="font-weight-bold text-dark mb-2"><i class="fa fa-tag text-danger mr-2"></i> Tình trạng sản phẩm</h6>
+                                                <p class="mb-0 text-muted" style="font-size: 14px;">Độ mới 95% - 98%, vải còn rất đẹp, không xù lông, không rách vá, phụ kiện cúc và khóa kéo hoạt động hoàn hảo.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="p-3 rounded" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                                <h6 class="font-weight-bold text-dark mb-2"><i class="fa fa-leaf text-success mr-2"></i> Thời trang bền vững</h6>
+                                                <p class="mb-0 text-muted" style="font-size: 14px;">Mỗi sản phẩm secondhand bạn mua giúp tiết kiệm khoảng 2,700 lít nước ngọt và giảm thiểu 2.6kg rác thải dệt may cho môi trường.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TAB 2: ĐÁNH GIÁ -->
+                            <div class="tab-pane" id="tabs-6" role="tabpanel">
+                                <div class="product__details__tab__content">
+                                    <h5 class="font-weight-bold mb-3">Đánh giá thực tế từ người mua</h5>
+                                    <div class="review-item pb-3 mb-3 border-bottom">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <strong class="text-dark">Trần Minh Anh <span class="badge badge-success ml-2 font-weight-normal" style="font-size: 11px;">Đã mua hàng</span></strong>
+                                            <small class="text-muted">3 ngày trước</small>
+                                        </div>
+                                        <div class="text-warning mb-1" style="font-size: 13px;">
+                                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                                        </div>
+                                        <p class="text-secondary mb-0" style="font-size: 14px;">Áo còn rất mới, vải dày dặn mặc ôm form rất ưng ý. Đóng gói cẩn thận có mùi thơm thoang thoảng. Sẽ tiếp tục ủng hộ C second!</p>
+                                    </div>
+                                    <div class="review-item pb-3 mb-3 border-bottom">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <strong class="text-dark">Lê Quốc Huy <span class="badge badge-success ml-2 font-weight-normal" style="font-size: 11px;">Đã mua hàng</span></strong>
+                                            <small class="text-muted">1 tuần trước</small>
+                                        </div>
+                                        <div class="text-warning mb-1" style="font-size: 13px;">
+                                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i>
+                                        </div>
+                                        <p class="text-secondary mb-0" style="font-size: 14px;">Giao hàng siêu nhanh, chỉ mất 1 ngày ở nội thành. Sản phẩm y như hình chụp, chất lượng vượt mong đợi so với mức giá này.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TAB 3: CHÍNH SÁCH -->
+                            <div class="tab-pane" id="tabs-7" role="tabpanel">
+                                <div class="product__details__tab__content">
+                                    <h5 class="font-weight-bold mb-3">Chính sách đổi trả & Dịch vụ ký gửi</h5>
+                                    <ul class="text-secondary pl-3" style="line-height: 2; font-size: 14px;">
+                                        <li><strong>Thời gian đổi trả:</strong> Hỗ trợ đổi trả miễn phí trong vòng 30 ngày kể từ khi nhận hàng nếu sản phẩm không đúng mô tả.</li>
+                                        <li><strong>Điều kiện đổi trả:</strong> Sản phẩm còn nguyên tem mác C second, chưa qua giặt ủi và không bị hư hại phát sinh do người dùng.</li>
+                                        <li><strong>Dịch vụ ký gửi đồ cũ:</strong> Bạn có đồ thời trang còn mới không dùng đến? Mang đến ngay C second để ký gửi bán lại với mức phí ưu đãi nhất!</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Shop Details Section End -->
+
+<!-- Size Chart Modal -->
+<div class="modal fade" id="sizeModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 12px; overflow: hidden;">
+            <div class="modal-header" style="background: #111111; color: #ffffff;">
+                <h5 class="modal-title font-weight-bold"><i class="fa fa-ruler-horizontal mr-2"></i> Bảng quy đổi kích thước (Size Chart)</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-4">
+                <table class="table table-bordered text-center mb-0" style="font-size: 14px;">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Size</th>
+                            <th>Chiều cao (cm)</th>
+                            <th>Cân nặng (kg)</th>
+                            <th>Vòng ngực (cm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>S</strong></td><td>155 - 165</td><td>48 - 55</td><td>84 - 88</td></tr>
+                        <tr><td><strong>M</strong></td><td>165 - 170</td><td>55 - 65</td><td>88 - 92</td></tr>
+                        <tr class="table-active"><td><strong>L</strong></td><td>170 - 175</td><td>65 - 72</td><td>92 - 96</td></tr>
+                        <tr><td><strong>XL</strong></td><td>175 - 180</td><td>72 - 80</td><td>96 - 100</td></tr>
+                        <tr><td><strong>XXL</strong></td><td>180 - 188</td><td>80 - 90</td><td>100 - 106</td></tr>
+                    </tbody>
+                </table>
+                <p class="text-muted mt-3 mb-0" style="font-size: 13px;"><em>* Lưu ý: Nếu bạn ở giữa 2 size, chúng tôi khuyên bạn nên chọn size lớn hơn để mặc thoải mái nhất.</em></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Related Section Begin -->
+@Html.Action("RelationProduct", "Shop", new { category = Model.categoryId })
+<!-- Related Section End -->
+
+<!-- BULLETPROOF INTERACTIVE SIZE & COLOR SELECTION SCRIPT -->
+<script>
+    (function () {
+        function initSelectors() {
+            // Size Selection
+            var sizeBtns = document.querySelectorAll('.size-pill-btn');
+            sizeBtns.forEach(function (btn) {
+                btn.onclick = function (e) {
+                    e.preventDefault();
+                    sizeBtns.forEach(function (b) {
+                        b.classList.remove('active');
+                        b.style.backgroundColor = '#ffffff';
+                        b.style.color = '#1e293b';
+                        b.style.borderColor = '#dcdfe4';
+                        b.style.boxShadow = 'none';
+                    });
+                    this.classList.add('active');
+                    this.style.backgroundColor = '#111111';
+                    this.style.color = '#ffffff';
+                    this.style.borderColor = '#111111';
+                    this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.25)';
+
+                    var val = this.getAttribute('data-size') || this.innerText.trim();
+                    var label = document.getElementById('selected-size-text');
+                    if (label) label.innerText = val;
+                };
+            });
+
+            // Color Selection
+            var colorBtns = document.querySelectorAll('.color-circle-btn');
+            colorBtns.forEach(function (btn) {
+                btn.onclick = function (e) {
+                    e.preventDefault();
+                    colorBtns.forEach(function (b) {
+                        b.classList.remove('active');
+                        b.style.boxShadow = '0 0 0 1.5px #cbd5e1';
+                        b.style.transform = 'scale(1)';
+                    });
+                    this.classList.add('active');
+                    this.style.boxShadow = '0 0 0 2.5px #111111';
+                    this.style.transform = 'scale(1.15)';
+
+                    var val = this.getAttribute('data-color') || 'Đen';
+                    var label = document.getElementById('selected-color-text');
+                    if (label) label.innerText = val;
+                };
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSelectors);
+        } else {
+            initSelectors();
+        }
+    })();
+</script>

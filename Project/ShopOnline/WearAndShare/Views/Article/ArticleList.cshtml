@@ -1,0 +1,108 @@
+﻿@{
+    ViewBag.Title = "Blog & Xu Hướng Thời Trang - C second";
+    Layout = "~/Views/Shared/_LayoutPublicPage.cshtml";
+}
+@using PagedList.Mvc
+@using WearAndShare.Models
+@model PagedList.PagedList<Article>
+
+<script>
+    var obj = document.querySelector(".navlist li:nth-child(1)");
+    var obj2 = document.querySelector(".navlist li:nth-of-type(3)");
+    if (obj) obj.classList.remove("active");
+    if (obj2) obj2.classList.add("active");
+</script>
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-blog set-bg" data-setbg="@Url.Content("~/Content/img/breadcrumb-bg.jpg")" style="position: relative; padding: 100px 0;">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.55);"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="row">
+            <div class="col-lg-12 text-center text-white">
+                <span class="text-uppercase font-weight-bold" style="letter-spacing: 2.5px; font-size: 13px; color: #ffb703;">Góc Chia Sẻ & Lối Sống Xanh</span>
+                <h1 class="text-white font-weight-bold my-2" style="font-size: 42px;">C second Blog</h1>
+                <p class="text-white-50 mx-auto" style="max-width: 650px; font-size: 16px;">
+                    Khám phá xu hướng thời trang bền vững, bí quyết săn đồ secondhand độc lạ và nghệ thuật phối đồ cực chất cùng cộng đồng C second.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Blog Section Begin -->
+<section class="blog spad" style="background: #fbfbfb;">
+    <div class="container">
+        <!-- Topic Filters Bar -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <div class="d-inline-flex flex-wrap justify-content-center p-2 rounded-pill bg-white shadow-sm" style="border: 1px solid #eef2f6; gap: 8px;">
+                    <a href="#" class="btn btn-sm btn-dark rounded-pill px-4 py-2 font-weight-bold">Tất cả bài viết</a>
+                    <a href="#" class="btn btn-sm btn-light rounded-pill px-4 py-2 font-weight-bold text-secondary">Mẹo săn đồ si</a>
+                    <a href="#" class="btn btn-sm btn-light rounded-pill px-4 py-2 font-weight-bold text-secondary">Thời trang bền vững</a>
+                    <a href="#" class="btn btn-sm btn-light rounded-pill px-4 py-2 font-weight-bold text-secondary">Phối đồ Vintage</a>
+                    <a href="#" class="btn btn-sm btn-light rounded-pill px-4 py-2 font-weight-bold text-secondary">Cẩm nang ký gửi</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var i in Model)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                        <div class="blog-card-modern">
+                            <div class="blog-card-modern__pic set-bg" data-setbg="@Url.Content(""+@i.image)">
+                                <span class="blog-card-modern__badge">Thời trang</span>
+                                <div class="blog-card-modern__date">
+                                    <i class="fa fa-calendar"></i>
+                                    @(i.publicDate.HasValue ? i.publicDate.Value.ToString("dd/MM/yyyy") : "Mới đăng")
+                                </div>
+                            </div>
+                            <div class="blog-card-modern__body">
+                                <h5 class="blog-card-modern__title">
+                                    <a href="@Url.Action("ArticleDetail","Article",new { id = i.articleId})">
+                                        @i.title
+                                    </a>
+                                </h5>
+                                <p class="blog-card-modern__desc">
+                                    @i.shortDescription
+                                </p>
+                                <div class="blog-card-modern__footer">
+                                    <span class="blog-card-modern__author">
+                                        <i class="fa fa-user-circle-o mr-1"></i> C second
+                                    </span>
+                                    <a href="@Url.Action("ArticleDetail","Article",new { id = i.articleId})" class="blog-card-modern__btn">
+                                        Đọc tiếp <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <i class="fa fa-newspaper-o fa-3x text-muted mb-3"></i>
+                    <h5 class="text-secondary">Chưa có bài viết nào được đăng tải</h5>
+                    <p class="text-muted">Các bài viết thú vị về thời trang sẽ sớm xuất hiện!</p>
+                </div>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (Model != null && Model.PageCount > 1)
+        {
+            <div class="row mt-4">
+                <div class="col-12 d-flex justify-content-center">
+                    <div class="product__pagination">
+                        @Html.PagedListPager(Model, page => Url.Action("ArticleList", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+<!-- Blog Section End -->

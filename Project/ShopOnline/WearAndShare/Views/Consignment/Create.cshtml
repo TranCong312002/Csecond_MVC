@@ -1,0 +1,133 @@
+﻿@model WearAndShare.Models.Product
+@{
+    ViewBag.Title = "Ký gửi sản phẩm - C Second";
+    Layout = "~/Views/Shared/_LayoutPublicPage.cshtml";
+}
+
+<div class="container" style="max-width: 900px; margin: 50px auto;">
+    <div class="text-center mb-4">
+        <h2>KÝ GỬI SẢN PHẨM</h2>
+        <p>Gửi thông tin sản phẩm của bạn để C Second kiểm tra và hỗ trợ ký gửi.</p>
+    </div>
+
+    @if (TempData["ConsignmentSuccess"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["ConsignmentSuccess"]
+        </div>
+    }
+
+    @using (Html.BeginForm(
+        "Create",
+        "Consignment",
+        FormMethod.Post,
+        new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <h4>Thông tin sản phẩm</h4>
+        <hr />
+
+        <div class="form-group mb-3">
+            <label>Tên sản phẩm *</label>
+            @Html.TextBoxFor(m => m.productName,
+                          new { @class = "form-control", placeholder = "Nhập tên sản phẩm" })
+            @Html.ValidationMessageFor(m => m.productName, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Thương hiệu</label>
+            @Html.TextBoxFor(m => m.brand,
+                          new { @class = "form-control", placeholder = "Ví dụ: Nike, Adidas, Zara..." })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Danh mục *</label>
+            @Html.DropDownListFor(m => m.categoryId,
+                          (SelectList)ViewBag.categoryId,
+                          "-- Chọn danh mục --",
+                          new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.categoryId, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 form-group mb-3">
+                <label>Giá mong muốn (VNĐ) *</label>
+                @Html.TextBoxFor(m => m.price,
+                              new { @class = "form-control", type = "number", min = "1", placeholder = "Ví dụ: 500000" })
+                @Html.ValidationMessageFor(m => m.price, "", new { @class = "text-danger" })
+            </div>
+
+@*            <div class="col-md-6 form-group mb-3">
+                <label>Số lượng</label>
+                @Html.TextBoxFor(m => m.quanlity,
+                              new { @class = "form-control", type = "number", min = "1", value = "1" })
+            </div>*@
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Mô tả tình trạng sản phẩm</label>
+            @Html.TextAreaFor(m => m.description,
+                          new { @class = "form-control", rows = "4", placeholder = "Mô tả tình trạng, kích thước, lỗi (nếu có)..." })
+        </div>
+        <div class="form-group mb-4">
+            <label>Ảnh sản phẩm * (JPG, JPEG, PNG - tối đa 5MB)</label>
+            <input type="file" name="uploadFile" class="form-control"
+                   accept=".jpg,.jpeg,.png" />
+        </div>
+
+        <h4>Thông tin người ký gửi</h4>
+        <hr />
+        <div class="form-group mb-3">
+            <label>Họ tên người ký gửi *</label>
+            @Html.TextBoxFor(m => m.TenNguoiGui,
+                          new { @class = "form-control", placeholder = "Nhập họ tên" })
+            @Html.ValidationMessageFor(m => m.TenNguoiGui, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Số điện thoại *</label>
+            @Html.TextBoxFor(m => m.SoDTNguoiGui,
+                          new { @class = "form-control", placeholder = "Nhập số điện thoại" })
+            @Html.ValidationMessageFor(m => m.SoDTNguoiGui, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Phương thức chiết khấu *</label>
+            <div>
+                <label class="mr-3">
+                    @Html.RadioButtonFor(m => m.PhuongThucChietKhau, 0)
+                    Theo phần trăm (%)
+                </label>
+
+                <label>
+                    @Html.RadioButtonFor(m => m.PhuongThucChietKhau, 1)
+                    Theo số tiền (VNĐ)
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group mb-4">
+            <label>Giá trị chiết khấu *</label>
+            @Html.TextBoxFor(m => m.GiaTriChietKhau,
+                          new { @class = "form-control", type = "number", min = "0", step = "0.01" })
+            @Html.ValidationMessageFor(m => m.GiaTriChietKhau, "", new { @class = "text-danger" })
+            <small class="text-muted">
+                Nhập phần trăm nếu chọn theo phần trăm, hoặc số tiền nếu chọn theo VNĐ.
+            </small>
+        </div>
+
+        <div class="alert alert-info">
+            Sau khi gửi, sản phẩm sẽ ở trạng thái chờ Admin kiểm tra.
+            Sản phẩm chỉ được hiển thị khi Admin phê duyệt.
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-dark px-5">
+                GỬI YÊU CẦU KÝ GỬI
+            </button>
+        </div>
+    }
+</div>

@@ -1,0 +1,251 @@
+﻿@using System.Web.Optimization
+@using WearAndShare.Models
+@{ Member user = (Member)Session["info"]; }
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="C second - Thời trang Secondhand & Ký gửi chất lượng cao">
+    <meta name="keywords" content="C second, second hand, đồ thanh lý, ký gửi thời trang">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>C second - Thời Trang Secondhand & Ký Gửi</title>
+
+    <!--favicon-->
+    <link rel="shortcut icon" type="image/png" href="~/Content/img/icon/favicon.jpg" />
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Css Styles -->
+    @Styles.Render("~/bundle/css")
+<script>(function(w, d) { w.CollectId = "6ae95112517a39566918bd5e"; var h = d.head || d.getElementsByTagName("head")[0]; var s = d.createElement("script"); s.setAttribute("type", "text/javascript"); s.async=true; s.setAttribute("src", "https://collectcdn.com/launcher.js"); h.appendChild(s); })(window, document);</script>
+</head>
+
+<body>
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Offcanvas Menu Begin -->
+    <div class="offcanvas-menu-overlay"></div>
+    <div class="offcanvas-menu-wrapper">
+        <div class="offcanvas__option">
+            <div class="offcanvas__links">
+                @if (Session["info"] != null)
+                {
+                    <a href="@Url.Action("EditProfie", "Home", new { userName = user.userName })">Chào, @user.userName</a>
+                    <a href="@Url.Action("logout", "User")">Đăng xuất</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login","User")">Đăng nhập</a>
+                    <a href="@Url.Action("Register","User")">Đăng ký</a>
+                }
+            </div>
+        </div>
+        <div class="offcanvas__nav__option">
+            @using (Html.BeginForm("ProductList", "Shop", FormMethod.Get))
+            {
+                <input type="text"
+                       name="searching"
+                       value="@ViewBag.Search"
+                       placeholder="Tìm sản phẩm, thương hiệu..." />
+
+                <button type="submit">
+                    <span class="icon_search"></span>
+                </button>
+            }
+            <a href="#"><img src="~/Content/img/icon/heart.png" alt=""></a>
+            <a href="~/Cart/Cart"><img src="~/Content/img/icon/cart.png" alt=""> <span>0</span></a>
+        </div>
+        <div id="mobile-menu-wrap"></div>
+        <div class="offcanvas__text">
+            <p>🎉 Chào mừng bạn đến với C second - Ký gửi & Mua bán thời trang bền vững.</p>
+        </div>
+    </div>
+    <!-- Offcanvas Menu End -->
+
+    <!-- Header Section Begin -->
+    <header class="header">
+        <div class="header__top" style="background: #111111; padding: 10px 0;">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 col-md-7">
+                        <div class="header__top__left">
+                            <p style="margin-bottom: 0; font-size: 13px; color: #cbd5e1;">
+                                <i class="fa fa-truck mr-1 text-danger"></i> Giao hàng toàn quốc • Đổi trả dễ dàng 30 ngày • Hotline: <strong>1900 6868</strong>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-5">
+                        <div class="header__top__right d-flex justify-content-end align-items-center">
+                            @if (Session["info"] != null)
+                            {
+                                <img class="avatar mr-2" src="@Url.Content(""+user.avatar)" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover;">
+                                <div class="header__top__hover">
+                                    <span>@user.userName <i class="arrow_carrot-down"></i></span>
+                                    <ul>
+                                        <li><a href="@Url.Action("EditProfie", "Home", new { userName = user.userName })">Hồ sơ cá nhân</a></li>
+                                        <li><a href="@Url.Action("ChangePassword", "Home", new { userName = user.userName })">Đổi mật khẩu</a></li>
+                                        <li>
+                                            <a href="@Url.Action("Create", "Consignment")">
+                                                Ký gửi sản phẩm
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="@Url.Action("MyConsignments", "Consignment")">
+                                                Sản phẩm ký gửi của tôi
+                                            </a>
+                                        </li>
+                                        <li><a href="@Url.Action("MyOrder", "Home", new { userName = user.userName })">Đơn hàng của tôi</a></li>
+                                        <li><a href="@Url.Action("Index","Feedback")">Gửi phản hồi</a></li>
+                                        <li>@Html.ActionLink("Đăng xuất", "logout", "User")</li>
+                                    </ul>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="header__top__links" style="font-size: 13px;">
+                                    <a href="~/User/Login" style="color: #ffffff; margin-right: 15px;"><i class="fa fa-user mr-1"></i> Đăng nhập</a>
+                                    <a href="~/User/Register" style="color: #cbd5e1;"><i class="fa fa-user-plus mr-1"></i> Đăng ký</a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-3 col-md-3">
+                    <div class="header__logo">
+                        <a href="~/Home/Index"><img src="~/Content/img/logo-1.png" alt="C second Logo" style="width:100px"></a>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <nav class="header__menu mobile-menu">
+                        <ul class="navlist">
+                            <li class="active"><a href="~/Home/Index">Trang chủ</a></li>
+                            <li><a href="~/Shop/ProductList">Sản phẩm</a></li>
+                            <li><a href="~/Article/ArticleList">Blog</a></li>
+                            <li><a href="~/Home/About">Giới thiệu</a></li>
+                            <li><a href="~/Home/Contact">Liên hệ</a></li>
+                            <li><a href="#">Danh mục +</a>
+                                <ul class="dropdown">
+                                    @Html.Action("Categories", "Shop")
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                @Html.Action("Navbar", "Cart")
+
+            </div>
+            <div class="canvas__open"><i class="fa fa-bars"></i></div>
+        </div>
+    </header>
+    <!-- Header Section End -->
+
+    @RenderBody()
+
+    <!-- Footer Section Begin -->
+    <footer class="footer" style="background: #111111; color: #b7b7b7; padding-top: 60px; padding-bottom: 25px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+                    <div class="footer__about">
+                        <div class="footer__logo mb-3">
+                            <a href="~/Home/Index"><img src="~/Content/img/logo-footer-1.png" alt="C second"></a>
+                        </div>
+                        <p style="color: #94a3b8; font-size: 14px; line-height: 1.7;">
+                            C second - Nền tảng thời trang secondhand và ký gửi uy tín. Trao đi phong cách cũ, đón nhận niềm vui mới, cùng nhau xây dựng lối sống thời trang bền vững.
+                        </p>
+                        <a href="#"><img src="~/Content/img/payment.png" alt="Payment Partners" style="max-height: 28px;"></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-3 col-sm-6 mb-4">
+                    <div class="footer__widget">
+                        <h6 style="color: #ffffff; font-weight: 700; margin-bottom: 18px;">Khám Phá</h6>
+                        <ul style="list-style: none; padding: 0; line-height: 2.2; font-size: 14px;">
+                            <li><a href="~/Shop/ProductList" style="color: #94a3b8;">Quần áo Nam</a></li>
+                            <li><a href="~/Shop/ProductList" style="color: #94a3b8;">Quần áo Nữ</a></li>
+                            <li><a href="~/Shop/ProductList" style="color: #94a3b8;">Giày & Sneaker</a></li>
+                            <li><a href="~/Shop/ProductList" style="color: #94a3b8;">Phụ kiện Vintage</a></li>
+                            <li><a href="~/Home/About" style="color: #94a3b8;">Dịch vụ ký gửi đồ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6 mb-4">
+                    <div class="footer__widget">
+                        <h6 style="color: #ffffff; font-weight: 700; margin-bottom: 18px;">Hỗ Trợ Khách Hàng</h6>
+                        <ul style="list-style: none; padding: 0; line-height: 2.2; font-size: 14px;">
+                            <li><a href="~/Home/Contact" style="color: #94a3b8;">Liên hệ hỗ trợ</a></li>
+                            <li><a href="~/Home/About" style="color: #94a3b8;">Chính sách đổi trả 30 ngày</a></li>
+                            <li><a href="~/Home/About" style="color: #94a3b8;">Chính sách vận chuyển</a></li>
+                            <li><a href="~/Home/About" style="color: #94a3b8;">Quy chuẩn kiểm định</a></li>
+                            <li><a href="~/Feedback/Index" style="color: #94a3b8;">Gửi góp ý & phản hồi</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1 col-md-6 col-sm-6 mb-4">
+                    <div class="footer__widget">
+                        <h6 style="color: #ffffff; font-weight: 700; margin-bottom: 18px;">Bản Tin C second</h6>
+                        <div class="footer__newslatter">
+                            <p style="color: #94a3b8; font-size: 14px; line-height: 1.6;">
+                                Đăng ký nhận thông báo sớm nhất về các đợt mở bán hàng hiệu thanh lý và voucher giảm giá độc quyền!
+                            </p>
+                            <form action="#" style="position: relative;">
+                                <input type="text" placeholder="Nhập email của bạn..." style="width: 100%; height: 46px; background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 0 45px 0 15px; color: #fff; font-size: 14px;">
+                                <button type="submit" style="position: absolute; right: 0; top: 0; height: 100%; width: 45px; background: transparent; border: none; color: #e53637; cursor: pointer; font-size: 18px;"><span class="icon_mail_alt"></span></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row pt-3 mt-4" style="border-top: 1px solid #222;">
+                <div class="col-lg-12 text-center">
+                    <div class="footer__copyright__text">
+                        <p style="color: #64748b; font-size: 13px; margin-bottom: 0;">
+                            Copyright © @DateTime.Now.Year <strong>C second</strong>. Bản quyền thuộc về C second. Chung tay vì thời trang bền vững.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Search Begin -->
+    <div class="search-model">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="search-close-switch">+</div>
+            @using (Html.BeginForm("ProductList", "Shop", FormMethod.Get, new { @class = "search-model-form" }))
+            {
+                <input type="text"
+                       name="searching"
+                       placeholder="Tìm kiếm trang phục, thương hiệu..."
+                       value="@Request.QueryString["searching"]" />
+
+            }
+        </div>
+    </div>
+    <!-- Search End -->
+
+    <!-- Js Plugins -->
+    @Scripts.Render("~/bundle/js")
+    <script>
+    //session end
+    var sessionTimeoutWarning = @Session.Timeout - 1;
+    var sTimeout = parseInt(sessionTimeoutWarning) * 60 * 1000;
+    setTimeout('SessionEnd()', sTimeout);
+
+    function SessionEnd() {
+        window.location = "/User/logout";
+    }
+    </script>
+</body>
+
+</html>

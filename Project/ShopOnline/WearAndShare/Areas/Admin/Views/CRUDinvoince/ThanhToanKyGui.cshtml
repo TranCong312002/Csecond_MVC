@@ -1,0 +1,131 @@
+﻿@model IEnumerable<WearAndShare.Models.ThanhToanKyGui>
+
+@{
+    ViewBag.Title = "Thanh toán hàng ký gửi";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutDashBoard.cshtml";
+}
+
+<div class="container-fluid">
+    <h2>QUẢN LÝ THANH TOÁN HÀNG KÝ GỬI</h2>
+
+    @if (TempData["PaymentMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["PaymentMessage"]
+        </div>
+    }
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Tổng tiền phải trả</h5>
+                <h3>@string.Format("{0:N0} đ", ViewBag.TongTienPhaiTra)</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Đã thanh toán</h5>
+                <h3 class="text-success">
+                    @string.Format("{0:N0} đ", ViewBag.TongTienDaTra)
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Chưa thanh toán</h5>
+                <h3 class="text-danger">
+                    @string.Format("{0:N0} đ", ViewBag.TongTienChuaTra)
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Mã sản phẩm</th>
+                <th>Mã hóa đơn</th>
+                <th>Người ký gửi</th>
+                <th>Giá bán</th>
+                <th>Chiết khấu</th>
+                <th>Tiền được nhận</th>
+                <th>Ngày thanh toán</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.productId</td>
+                    <td>@item.invoinceNo</td>
+                    <td>@item.userName</td>
+
+                    <td>
+                        @string.Format("{0:N0} đ", item.SoTienBan)
+                    </td>
+
+                    <td>
+                        @string.Format("{0:N0} đ", item.TienChietKhau)
+                    </td>
+
+                    <td class="text-primary font-weight-bold">
+                        @string.Format("{0:N0} đ", item.SoTienNguoiGuiNhan)
+                    </td>
+
+                    <td>
+                        @(item.NgayThanhToan.HasValue
+                            ? item.NgayThanhToan.Value.ToString("dd/MM/yyyy")
+                            : "Chưa thanh toán")
+                    </td>
+
+                    <td>
+                        @if (item.TrangThai == 1)
+                        {
+                            <span class="badge badge-success">
+                                Đã thanh toán
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning">
+                                Chưa thanh toán
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (item.TrangThai == 0)
+                        {
+                            using (Html.BeginForm(
+                                "XacNhanThanhToan",
+                                "CRUDinvoince",
+                                FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.MaThanhToan" />
+
+                                <button type="submit"
+                                        class="btn btn-success btn-sm"
+                                        onclick="return confirm('Xác nhận đã trả tiền cho người ký gửi?')">
+                                    Xác nhận đã trả
+                                </button>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-success">Hoàn tất</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

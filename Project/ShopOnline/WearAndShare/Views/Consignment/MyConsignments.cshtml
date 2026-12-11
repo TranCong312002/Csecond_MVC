@@ -1,0 +1,87 @@
+﻿
+@model IEnumerable<WearAndShare.Models.Product>
+
+@{
+    ViewBag.Title = "Sản phẩm ký gửi của tôi";
+    Layout = "~/Views/Shared/_LayoutPublicPage.cshtml";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4">SẢN PHẨM KÝ GỬI CỦA TÔI</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Bạn chưa có sản phẩm ký gửi nào.
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <div class="card mb-3 p-3">
+                <div class="row">
+
+                    <div class="col-md-3">
+                        @if (!string.IsNullOrEmpty(item.image))
+                        {
+                            <img src="@Url.Content(item.image)"
+                                 style="width:100%;height:180px;object-fit:contain;" />
+                        }
+                    </div>
+
+                    <div class="col-md-9">
+                        <h4>@item.productName</h4>
+
+                        <p>
+                            <strong>Giá mong muốn:</strong>
+                            @String.Format("{0:N0} VNĐ", item.price)
+                        </p>
+
+                        <p>
+                            <strong>Số lượng:</strong>
+                            @item.quanlity
+                        </p>
+
+                        <hr />
+
+                        @if (item.TrangThaiKyGui == 0)
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Đang chờ duyệt
+                            </span>
+                            <p class="mt-2">
+                                Yêu cầu ký gửi của bạn đang được nhân viên xem xét.
+                            </p>
+                        }
+                        else if (item.TrangThaiKyGui == 1)
+                        {
+                            <span class="badge bg-success">
+                                Đã được duyệt
+                            </span>
+                            <p class="mt-2">
+                                Sản phẩm ký gửi của bạn đã được chấp nhận.
+                            </p>
+                        }
+                        else if (item.TrangThaiKyGui == 2)
+                        {
+                            <span class="badge bg-danger">
+                                Đã bị từ chối
+                            </span>
+
+                            <div class="alert alert-danger mt-3">
+                                <strong>Thông báo: Sản phẩm ký gửi của bạn đã bị từ chối.</strong>
+
+                                <p class="mb-0 mt-2">
+                                    <strong>Lý do:</strong>
+                                    @(item.LyDoTuChoi ?? "Không có lý do cụ thể.")
+                                </p>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        }
+    }
+</div>

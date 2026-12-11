@@ -1,0 +1,314 @@
+﻿@{
+    ViewBag.Title = "C second - Thời Trang Secondhand & Ký Gửi Cao Cấp";
+    Layout = "~/Views/Shared/_LayoutPublicPage.cshtml";
+}
+
+@if (TempData["msgChangePassword"] != null)
+{
+    <div class="alert alert-success alert-dismissible bg-success text-white border-0 fade show m-3" role="alert">
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <i class="fa fa-check-circle mr-2"></i> @TempData["msgChangePassword"]
+    </div>
+}    
+@if (TempData["msgChangePasswordFailed"] != null)
+{
+    <div class="alert alert-danger alert-dismissible bg-danger text-white border-0 fade show m-3" role="alert">
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <i class="fa fa-exclamation-triangle mr-2"></i> @TempData["msgChangePasswordFailed"]
+    </div>
+}
+@if (TempData["msgEditProfieFailed"] != null)
+{
+    <div class="alert alert-danger alert-dismissible bg-danger text-white border-0 fade show m-3" role="alert">
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <i class="fa fa-exclamation-triangle mr-2"></i> @TempData["msgEditProfieFailed"]
+    </div>
+}
+@if (TempData["msgDeleteOrder"] != null)
+{
+    <div class="alert alert-success alert-dismissible bg-success text-white border-0 fade show m-3" role="alert">
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <i class="fa fa-check-circle mr-2"></i> @TempData["msgDeleteOrder"]
+    </div>
+}
+
+<!-- Hero Section Begin -->
+<section class="hero">
+    <div class="hero__slider owl-carousel">
+        <div class="hero__items set-bg" data-setbg="@Url.Content("~/Content/img/banner/banner-8.png")">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-7 col-md-8">
+                        <div class="hero__text">
+                            <h6>Thời trang bền vững & Ký gửi chất lượng</h6>
+                            <h2>Bộ Sưu Tập Thu - Đông 2026</h2>
+                            <p>
+                                Tuyển chọn các trang phục hàng hiệu second-hand và ký gửi cao cấp. Đã qua kiểm duyệt độ mới 95%+, giá chỉ bằng 30-50% giá gốc.
+                            </p>
+                            <a href="~/Shop/ProductList" class="primary-btn">Khám phá ngay <span class="arrow_right"></span></a>
+                            <div class="hero__social">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                                <a href="#"><i class="fa fa-pinterest"></i></a>
+                                <a href="#"><i class="fa fa-tiktok"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero__items set-bg" data-setbg="@Url.Content("~/Content/img/banner/banner-7.png")">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-7 col-md-8">
+                        <div class="hero__text">
+                            <h6>Trao đi phong cách - Chia sẻ yêu thương</h6>
+                            <h2>Săn Đồ Vintage & Dã Ngoại</h2>
+                            <p>
+                                Phong cách retro cực chất dành cho những tâm hồn tự do. Dễ dàng ký gửi những món đồ bạn không dùng tới với phí cực kỳ ưu đãi.
+                            </p>
+                            <a href="~/Shop/ProductList" class="primary-btn">Mua sắm ngay <span class="arrow_right"></span></a>
+                            <div class="hero__social">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                                <a href="#"><i class="fa fa-pinterest"></i></a>
+                                <a href="#"><i class="fa fa-tiktok"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+
+<!-- Value Propositions Strip -->
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="value-props-strip">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-3 mb-lg-0">
+                        <div class="value-prop-item">
+                            <div class="prop-icon"><i class="fa fa-truck"></i></div>
+                            <div class="prop-text">
+                                <h6>Giao hàng hỏa tốc</h6>
+                                <p>Đồng kiểm tra khi nhận hàng</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-3 mb-lg-0">
+                        <div class="value-prop-item">
+                            <div class="prop-icon"><i class="fa fa-refresh"></i></div>
+                            <div class="prop-text">
+                                <h6>Đổi trả 30 ngày</h6>
+                                <p>Hoàn tiền nếu không hài lòng</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-3 mb-lg-0">
+                        <div class="value-prop-item">
+                            <div class="prop-icon"><i class="fa fa-shield"></i></div>
+                            <div class="prop-text">
+                                <h6>Kiểm định 100%</h6>
+                                <p>Giặt hấp & khử khuẩn an toàn</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="value-prop-item">
+                            <div class="prop-icon"><i class="fa fa-comments-o"></i></div>
+                            <div class="prop-text">
+                                <h6>Hỗ trợ 24/7</h6>
+                                <p>Hotline tư vấn: 1900 6868</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Banner Section Begin -->
+@*<section class="banner spad pb-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 offset-lg-4">
+                <div class="banner__item" style="border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+                    <div class="banner__item__pic">
+                        <img src="~/Content/img/banner/banner-1.jpg" alt="Áo khoác thanh lý" style="transition: transform 0.4s ease;">
+                    </div>
+                    <div class="banner__item__text">
+                        <h2>Áo khoác & Blazer thanh lý</h2>
+                        <a href="~/Shop/ProductList">Khám phá ngay</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="banner__item banner__item--middle" style="border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+                    <div class="banner__item__pic">
+                        <img src="~/Content/img/banner/banner-2.jpg" alt="Phụ kiện thời trang">
+                    </div>
+                    <div class="banner__item__text">
+                        <h2>Phụ kiện thời trang cao cấp</h2>
+                        <a href="~/Shop/ProductList">Khám phá ngay</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="banner__item banner__item--last" style="border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+                    <div class="banner__item__pic">
+                        <img src="~/Content/img/banner/banner-3.jpg" alt="Giày thanh lý">
+                    </div>
+                    <div class="banner__item__text">
+                        <h2>Giày Sneaker & Boots chính hãng</h2>
+                        <a href="~/Shop/ProductList">Khám phá ngay</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>*@
+<!-- Banner Section End -->
+
+<!-- Product Section Begin -->
+<section class="product spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <ul class="filter__controls mb-4">
+                    <li class="active" data-filter="*">Tất cả sản phẩm</li>
+                    <li data-filter=".new-arrivals">Hàng mới về</li>
+                    <li data-filter=".hot-sales">Khuyến mãi cực hot</li>
+                </ul>
+            </div>
+        </div>
+        @Html.Action("ProductHome", "Home")
+    </div>
+</section>
+<!-- Product Section End -->
+
+<!-- Categories Deal Section Begin -->
+<section class="categories spad" style="background: #f8fafc;">
+    <div class="container">
+        <div class="row align-items-center">
+@*            <div class="col-lg-3">
+                <div class="categories__text">
+                    <h2>Đồ Thanh Lý Hot <br /> <span style="color: #e53637;">Deal Tuần Này</span> <br /> Tiết kiệm đến 60%</h2>
+                </div>
+            </div>*@
+            <div class="col-lg-4 text-center">
+                <div class="categories__hot__deal" style="padding: 20px;">
+                    <img src="~/Content/img/product-sale.png" alt="Deal trong tuần" style="max-height: 380px;">
+                    <div class="hot__deal__sticker" style="background: #e53637;">
+                        <span>Giảm sốc</span>
+                        <h5 class="text-white font-weight-bold">299,000 vnđ</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 offset-lg-1">
+                <div class="categories__deal__countdown">
+                    <span>Ưu đãi có hạn trong tuần</span>
+                    <h2>Túi đeo chéo Streetwear đa ngăn chống nước</h2>
+                    <div class="categories__deal__countdown__timer" id="countdown">
+                        <div class="cd-item">
+                            <span>3</span>
+                            <p>Ngày</p>
+                        </div>
+                        <div class="cd-item">
+                            <span>12</span>
+                            <p>Giờ</p>
+                        </div>
+                        <div class="cd-item">
+                            <span>45</span>
+                            <p>Phút</p>
+                        </div>
+                        <div class="cd-item">
+                            <span>30</span>
+                            <p>Giây</p>
+                        </div>
+                    </div>
+                    <a href="~/Shop/ProductList" class="primary-btn mt-3">Săn ngay kẻo lỡ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Categories Deal Section End -->
+
+<!-- Instagram Section Begin -->
+<section class="instagram spad">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="instagram__grid">
+                    <div class="instagram__item set-bg" data-setbg="@Url.Content("~/Content/img/instagram/instagram-1.jpg")">
+                        <span class="insta-icon"><i class="fa fa-instagram"></i></span>
+                    </div>
+                    <div class="instagram__item set-bg" data-setbg="@Url.Content("~/Content/img/instagram/instagram-2.jpg")">
+                        <span class="insta-icon"><i class="fa fa-instagram"></i></span>
+                    </div>
+                    <div class="instagram__item set-bg" data-setbg="@Url.Content("~/Content/img/instagram/instagram-3.jpg")">
+                        <span class="insta-icon"><i class="fa fa-instagram"></i></span>
+                    </div>
+                    <div class="instagram__item set-bg" data-setbg="@Url.Content("~/Content/img/instagram/instagram-4.jpg")">
+                        <span class="insta-icon"><i class="fa fa-instagram"></i></span>
+                    </div>
+                    <div class="instagram__item set-bg" data-setbg="@Url.Content("~/Content/img/instagram/instagram-5.jpg")">
+                        <span class="insta-icon"><i class="fa fa-instagram"></i></span>
+                    </div>
+                    <div class="instagram__item set-bg" data-setbg="@Url.Content("~/Content/img/instagram/instagram-6.jpg")">
+                        <span class="insta-icon"><i class="fa fa-instagram"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="instagram__info-box">
+                    <h2><i class="fa fa-instagram"></i> @@Csecond</h2>
+                    <p>
+                        Cùng chia sẻ phong cách thời trang tái sử dụng của bạn mỗi ngày. Tag <strong>#Csecond</strong> để có cơ hội xuất hiện trên trang chủ và nhận voucher 100k!
+                    </p>
+                    <div class="instagram-hashtags">
+                        <span class="hashtag-pill">#Csecond</span>
+                        <span class="hashtag-pill">#ThoiTrangBenVung</span>
+                        <span class="hashtag-pill">#OutfitSecondhand</span>
+                        <span class="hashtag-pill">#ThanhLyKyGui</span>
+                    </div>
+                    <a href="https://instagram.com" target="_blank" class="btn btn-dark font-weight-bold py-2 px-3" style="border-radius: 8px; width: fit-content;">
+                        <i class="fa fa-instagram mr-2"></i> Theo dõi chúng tôi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Instagram Section End -->
+
+<!-- Latest Blog Section Begin (Fixed header alignment & modern cards) -->
+<section class="latest spad" style="background: #fafafa; border-top: 1px solid #f0f0f0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-header-modern">
+                    <div>
+                        <span class="badge-tag">Góc Chia Sẻ & Tin Tức</span>
+                        <h3>Xu Hướng Mua Sắm & Thời Trang Bền Vững</h3>
+                    </div>
+                    <a href="~/Article/ArticleList" class="link-all">Xem tất cả bài viết <i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        @Html.Action("BlogHome", "Home")
+    </div>
+</section>
+<!-- Latest Blog Section End -->

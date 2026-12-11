@@ -1,0 +1,127 @@
+﻿@model IEnumerable<WearAndShare.Models.Product>
+
+@{
+    ViewBag.Title = "Duyệt hàng ký gửi";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutDashBoard.cshtml";
+}
+
+<div class="container-fluid">
+    <h2 class="mb-4">QUẢN LÝ YÊU CẦU KÝ GỬI</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="mb-3">
+        <a class="btn btn-warning"
+           href="@Url.Action("Index", new { trangThai = 0 })">
+            Chờ duyệt
+        </a>
+
+        <a class="btn btn-success"
+           href="@Url.Action("Index", new { trangThai = 1 })">
+            Đã duyệt
+        </a>
+
+        <a class="btn btn-danger"
+           href="@Url.Action("Index", new { trangThai = 2 })">
+            Đã từ chối
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Người gửi</th>
+                    <th>Giá mong muốn</th>
+                    <th>Ngày gửi</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.productId</td>
+
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.image))
+                                {
+                                    <img src="@Url.Content(item.image)"
+                                         style="width:70px;height:70px;object-fit:cover;" />
+                                }
+                            </td>
+
+                            <td>@item.productName</td>
+                            <td>@item.TenNguoiGui</td>
+
+                            <td>
+                                @String.Format("{0:N0} VNĐ", item.price)
+                            </td>
+
+                            <td>
+                                @(item.dateCreate.HasValue
+                                    ? item.dateCreate.Value.ToString("dd/MM/yyyy")
+                                    : "")
+                            </td>
+
+                            <td>
+                                @if (item.TrangThaiKyGui == 0)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Chờ duyệt
+                                    </span>
+                                }
+                                else if (item.TrangThaiKyGui == 1)
+                                {
+                                    <span class="badge bg-success">
+                                        Đã duyệt
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Đã từ chối
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a class="btn btn-primary btn-sm"
+                                   href="@Url.Action("Details", new { id = item.productId })">
+                                    Chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            Không có yêu cầu ký gửi nào.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

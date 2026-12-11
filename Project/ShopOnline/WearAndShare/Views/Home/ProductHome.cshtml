@@ -1,0 +1,92 @@
+﻿@using WearAndShare.Models
+@model List<Product>
+<div class="row product__filter">
+    @foreach (var i in Model)
+    {
+        var filterClass = (i.discount != null && i.discount > 0) ? "mix hot-sales" : "mix new-arrivals";
+        <div class="col-lg-3 col-md-6 col-sm-6 @filterClass mb-4">
+            <div class="product__item">
+                <div class="product__item__pic set-bg" data-setbg="@Url.Content(""+i.image)">
+                    @if (i.status == false)
+                    {
+                        <span class="label"
+                              style="background: #777; color: white;">
+                            HẾT HÀNG
+                        </span>
+                    }
+                    else if (i.discount != null && i.discount > 0)
+                    {
+                        <span class="label"
+                              style="background: #e53637; color: white;">
+                            -@i.discount%
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="label"
+                              style="background: #111; color: white;">
+                            MỚI
+                        </span>
+                    }
+                    <ul class="product__hover">
+                        @*                        <li><a href="#"><img src="~/Content/img/icon/heart.png" alt=""></a></li>
+            <li><a href="#"><img src="~/Content/img/icon/compare.png" alt=""> <span>So sánh</span></a></li>*@
+                        <li><a href="@Url.Action("ProductDetail", "Shop", new { id = i.productId ,category = i.categoryId})"><img src="~/Content/img/icon/search.png" alt=""></a></li>
+                    </ul>
+                </div>
+                <div class="product__item__text">
+                    <h6>
+                        <a href="@Url.Action("ProductDetail", "Shop", new { id = i.productId ,category = i.categoryId})" class="nameProduct" title="@i.productName">
+                            @i.productName
+                        </a>
+                    </h6>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="product__price__box">
+                        @if (i.discount != null && i.discount > 0)
+                        {
+                            var giaDaGiam = i.price - ((i.price * i.discount) / 100);
+                            <span class="product__price--sale">@string.Format("{0:#,###} vnđ", giaDaGiam)</span>
+                            <span class="product__price--regular">@String.Format("{0:#,###} vnđ", i.price)</span>
+                        }
+                        else
+                        {
+                            <span class="product__price--current">@string.Format("{0:#,###} vnđ", i.price)</span>
+                        }
+                    </div>
+                    <div class="mt-auto pt-2 d-flex align-items-center justify-content-between">
+                        @if (i.status == false)
+                        {
+                            <span class="text-muted font-weight-bold"
+                                  style="font-size: 13px;">
+                                <i class="fa fa-ban mr-1"></i> Đã bán - Hết hàng
+                            </span>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("AddToCart", "Cart",
+        new { id = i.productId, strURL = Request.Url.ToString() })"
+                               class="text-danger font-weight-bold"
+                               style="font-size: 13px;">
+                                <i class="fa fa-shopping-cart mr-1"></i> + Giỏ hàng
+                            </a>
+                        }
+                        <div class="product__color__select" style="position: static; opacity: 1;">
+                            <label class="active black" for="pc-@i.productId-1" style="margin-bottom: 0;">
+                                <input type="radio" id="pc-@i.productId-1">
+                            </label>
+                            <label class="grey" for="pc-@i.productId-2" style="margin-bottom: 0;">
+                                <input type="radio" id="pc-@i.productId-2">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+    }
+</div>
